@@ -39,7 +39,7 @@ add_definitions(-DDATA_PATH="${CMAKE_SOURCE_DIR}/data/showcase_models/")
 # TU Dortmund color scheme
 add_definitions(-DTUDO)
 # simplify demo: only EG2020 Laplace
-add_definitions(-DSIMPLE)
+# add_definitions(-DSIMPLE)
 
 
 if(WIN32)

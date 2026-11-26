@@ -705,7 +705,7 @@ void Viewer::mouse(int button, int action, int mods)
     }
 }
 
-void Viewer::load_mesh(const char* filename)
+void Viewer::load_mesh(const std::filesystem::path& filename)
 {
     MeshViewer::load_mesh(filename);
     set_draw_mode("Hidden Line");

@@ -5,8 +5,8 @@
 #pragma once
 //=============================================================================
 
-#include <pmp/visualization/gl.h>
-#include <pmp/visualization/shader.h>
+#include <pmp/viewers/gl.h>
+#include <pmp/viewers/shader.h>
 #include <pmp/mat_vec.h>
 #include <pmp/exceptions.h>
 #include <pmp/types.h>

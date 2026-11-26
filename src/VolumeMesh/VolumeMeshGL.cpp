@@ -185,7 +185,7 @@ void VolumeMeshGL::draw(const mat4& projection_matrix,
     glDisable(GL_CULL_FACE);
 
     glBindVertexArray(0);
-    glCheckError();
+    check_gl_errors();
 }
 
 //-----------------------------------------------------------------------------

@@ -5,7 +5,7 @@
 #pragma once
 //=============================================================================
 
-#include <pmp/visualization/mesh_viewer.h>
+#include <pmp/viewers/mesh_viewer.h>
 #include "Surface/SpectralProcessing.h"
 #include "Surface/GeodesicsInHeat.h"
 
@@ -21,7 +21,7 @@ public: // public methods
     {
         set_draw_mode("Hidden Line");
     }
-    void load_mesh(const char* filename) override;
+    void load_mesh(const std::filesystem::path& filename) override;
 
 protected:
     // overload GUI callbacks

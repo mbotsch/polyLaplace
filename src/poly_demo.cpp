@@ -4,7 +4,7 @@
 //=============================================================================
 
 #include "../common_util.h"
-#include <pmp/visualization/mesh_viewer.h>
+#include <pmp/viewers/mesh_viewer.h>
 #include "Surface/Smoothing.h"
 #include <imgui.h>
 #include "Surface/[AW11]Laplace.h"
@@ -23,7 +23,7 @@ class Viewer : public MeshViewer
 {
 public:
     Viewer(const char* title, int width, int height);
-    void load_mesh(const char* filename) override;
+    void load_mesh(const std::filesystem::path& filename) override;
 
 protected:
     void process_imgui() override;
@@ -38,7 +38,7 @@ private:
 };
 
 
-void Viewer::load_mesh(const char* filename)
+void Viewer::load_mesh(const std::filesystem::path& filename)
 {
     min_cond = -1;
     max_cond = -1;
@@ -81,6 +81,7 @@ void Viewer::process_imgui()
 
     MeshViewer::process_imgui();
 
+#ifndef SIMPLE
     ImGui::Spacing();
     ImGui::Spacing();
     ImGui::Spacing();
@@ -148,6 +149,7 @@ void Viewer::process_imgui()
 
         ImGui::Unindent(10);
     }
+#endif
 
     ImGui::Spacing();
     ImGui::Spacing();

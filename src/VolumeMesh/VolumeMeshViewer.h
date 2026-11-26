@@ -6,7 +6,7 @@
 //=============================================================================
 
 #include "VolumeMeshGL.h"
-#include <pmp/visualization/trackball_viewer.h>
+#include <pmp/viewers/trackball_viewer.h>
 #include <OpenVolumeMesh/FileManager/FileManager.hh>
 
 //=============================================================================

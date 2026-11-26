@@ -28,9 +28,7 @@ set(PMP_BUILD_DOCS     OFF CACHE BOOL "")
 
 
 # add include directories
-include_directories(${PROJECT_SOURCE_DIR}/external/pmp-library/src)
-include_directories(${PROJECT_SOURCE_DIR}/external/pmp-library/external/imgui)
-include_directories(${PROJECT_SOURCE_DIR}/external/pmp-library/external/eigen)
+# (pmp, Eigen, imgui, glfw, and glad come via the pmp_viewers target)
 include_directories(${PROJECT_SOURCE_DIR}/external/spectra/include)
 include_directories(${PROJECT_SOURCE_DIR}/external/OpenVolumeMesh/src)
 include_directories(${PROJECT_SOURCE_DIR}/external/TinyAD/include)
@@ -38,11 +36,10 @@ include_directories(${PROJECT_SOURCE_DIR}/external/TinyAD/include)
 add_definitions(-DINCLUDE_TEMPLATES)
 add_definitions(-DDATA_PATH="${CMAKE_SOURCE_DIR}/data/showcase_models/")
 
-if (NOT EMSCRIPTEN)
-  # for EMSCRIPTEN GLEW and GLFW are built-in
-  include_directories(${PROJECT_SOURCE_DIR}/external/pmp-library/external/glfw/include)
-  include_directories(${PROJECT_SOURCE_DIR}/external/pmp-library/external/glew/include)
-endif()
+# TU Dortmund color scheme
+add_definitions(-DTUDO)
+# simplify demo: only EG2020 Laplace
+add_definitions(-DSIMPLE)
 
 
 if(WIN32)
@@ -54,9 +51,16 @@ if(WIN32)
   set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 endif()
 
-if (EMSCRIPTEN)
-  add_compile_options(--no-heap-copy)
-  add_link_options("SHELL:-sWASM=1 -sUSE_WEBGL2=1 -sUSE_GLFW=3 -sALLOW_MEMORY_GROWTH=1 -sALLOW_TABLE_GROWTH=1 -sSTACK_SIZE=5MB -sDISABLE_EXCEPTION_CATCHING=0")
+if(EMSCRIPTEN)
+  # no OpenMP (TinyAD would otherwise pull in the multi-threaded libc,
+  # which clashes with the single-threaded one) and no shared libs
+  set(CMAKE_DISABLE_FIND_PACKAGE_OpenMP TRUE)
+  set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
+  add_compile_options(-fexceptions)
+  add_link_options(-fexceptions)
+  add_link_options(
+    "SHELL:-sWASM=1 -sUSE_WEBGL2=1 -sUSE_GLFW=3 -sALLOW_MEMORY_GROWTH=1 -sALLOW_TABLE_GROWTH=1 -sSTACK_SIZE=5MB -sEXPORTED_RUNTIME_METHODS=[ccall]"
+  )
   set(CMAKE_EXECUTABLE_SUFFIX ".html")
 endif()
 
